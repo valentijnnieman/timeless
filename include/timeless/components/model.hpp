@@ -40,7 +40,10 @@ public:
   float alpha = 1.0f;
 
   float index = 0.0f;
-  glm::vec4 params = glm::vec4(0.1f, 0.1f, 0.0f, 0.0f); // Example: metallic, roughness, unused, unused
+  // Per-instance shader data (the aModelParams attribute of instanced draws),
+  // given no meaning by the engine. Shared by every entity on this Model; an
+  // InstanceParams component gives one entity its own.
+  glm::vec4 params = glm::vec4(0.1f, 0.1f, 0.0f, 0.0f);
 
   // Model-space axis-aligned bounds over every mesh vertex, computed once at
   // load. render() draws each mesh with the entity's transform->model applied
