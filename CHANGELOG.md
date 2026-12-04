@@ -7,6 +7,21 @@ the minor version (0.3 → 0.4), anything else the patch version.
 
 Each version is tagged in git (`v0.4.0`) on `main` once it's merged.
 
+## [Unreleased]
+
+### Added
+
+- **Score parts.** A score's `"parts"` holds an optional `"moderato"`,
+  `"allegro"` and `"presto"`, each a score of its own with a `"starts"`: never,
+  after another part has played through, or a moment the game names (such as
+  `"crime"`). `part_starts()` works out when each takes over, and
+  `arrange_score()` lays the beats out one per tick. `"use_parts": false` plays
+  the score whole.
+- **`InstanceParams` component.** Gives one entity of an instanced model its own
+  `aModelParams` (a `vec4`), uploaded instead of the shared `Model::params` by
+  `prepare_instanced_models`. The engine gives it no meaning; the game's shader
+  does. Entities without one are drawn as before.
+
 ## [0.5.0] - 2026-11-19
 
 ### Breaking

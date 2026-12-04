@@ -23,6 +23,7 @@
 #include "timeless/entity.hpp"
 #include "timeless/components/quad.hpp"
 #include "timeless/components/model.hpp"
+#include "timeless/components/instance_params.hpp"
 #include "timeless/event.hpp"
 #include "timeless/mutex.hpp"
 #include <memory>
@@ -59,6 +60,7 @@ private:
   auto& map_for(SkeletalAnimation*)                  { return skeletal_animations; }
   auto& map_for(NodeAnimation*)                      { return node_animations; }
   auto& map_for(ParticleEmitter*)                    { return particleemitters; }
+  auto& map_for(InstanceParams*)                     { return instance_params; }
 
 public:
   std::unordered_map<Entity, std::shared_ptr<Quad>> quads;
@@ -90,6 +92,7 @@ public:
   std::unordered_map<Entity, std::shared_ptr<SkeletalAnimation>> skeletal_animations;
   std::unordered_map<Entity, std::shared_ptr<NodeAnimation>> node_animations;
   std::unordered_map<Entity, std::shared_ptr<ParticleEmitter>> particleemitters;
+  std::unordered_map<Entity, std::shared_ptr<InstanceParams>> instance_params;
 
   ComponentManager(){};
 
@@ -171,6 +174,7 @@ public:
       skeletal_animations.erase(entity);
       node_animations.erase(entity);
       particleemitters.erase(entity);
+      instance_params.erase(entity);
       if(destroy) {
         destroy_entity(entity);
       }
@@ -205,6 +209,7 @@ public:
     skeletal_animations.clear();
     node_animations.clear();
     particleemitters.clear();
+    instance_params.clear();
   }
 };
 

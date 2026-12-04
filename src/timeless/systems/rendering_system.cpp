@@ -929,7 +929,9 @@ void RenderingSystem::prepare_instanced_models(ComponentManager &cm,
       }
       auto modelComp = cm.get_component<Model>(entity);
       modelIndices.push_back(modelComp->index);
-      modelParams.push_back(modelComp->params);
+      // Its own params when it has them, else the (shared) model's.
+      auto instance = cm.get_component<InstanceParams>(entity);
+      modelParams.push_back(instance != nullptr ? instance->value : modelComp->params);
     }
     group.shader = cm.get_component<Shader>(group.entities[0]);
     // An instance per entity with a transform; the others have nothing to
