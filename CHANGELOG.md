@@ -21,6 +21,10 @@ Each version is tagged in git (`v0.4.0`) on `main` once it's merged.
   `aModelParams` (a `vec4`), uploaded instead of the shared `Model::params` by
   `prepare_instanced_models`. The engine gives it no meaning; the game's shader
   does. Entities without one are drawn as before.
+- **`Node::weight`.** An extra cost for stepping onto a node, added by
+  `Grid::cost()`: paths go round a weighted node when the way round is no more
+  than its weight in steps longer, and cross it otherwise (unlike layer 1,
+  which nobody crosses). 0, the default, changes nothing.
 
 ## [0.5.0] - 2026-11-19
 

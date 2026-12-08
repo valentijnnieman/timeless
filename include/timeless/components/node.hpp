@@ -56,6 +56,7 @@ public:
 	int index;
 	bool inside;
 	int taken = 0;
+	int weight = 0;
 
 	// which neighbouring nodes are allowed 
 	std::vector<glm::vec2> entrances;
