@@ -9,6 +9,8 @@ Each version is tagged in git (`v0.4.0`) on `main` once it's merged.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-14
+
 ### Added
 
 - **Score parts.** A score's `"parts"` holds an optional `"moderato"`,
@@ -25,6 +27,19 @@ Each version is tagged in git (`v0.4.0`) on `main` once it's merged.
   `Grid::cost()`: paths go round a weighted node when the way round is no more
   than its weight in steps longer, and cross it otherwise (unlike layer 1,
   which nobody crosses). 0, the default, changes nothing.
+- **`Camera::near_plane`.** A perspective camera's near plane (1, as before).
+  Depth precision far off goes with it, so a camera that never comes close can
+  raise it to keep distant, nearly level surfaces from z-fighting.
+- **tokkel's scales** (`tokkel/scales.hpp`). Scales as steps above a root
+  (`tokkel::scales::minor`, the modes, pentatonics, blues, ...), with
+  `scale_note()`, `scale_chord()` and `next_random_note()`. A synth's extra
+  `"tokkel"` notes can follow them: `"Tokkel_mode"` (fifths, the default;
+  fifths kept to the key; or random notes of the key), with the key in
+  `"Tokkel_root"` and `"Tokkel_scale"`.
+- **tokkel's settings by name in a score.** An instrument's `"tokkel_mode"`
+  (`"fifths"`, `"key_fifths"`, `"random"`), `"tokkel_root"` (`"D"`, `"Bb"`)
+  and `"tokkel_scale"` (`"minor"`) may be names instead of numbers; any other
+  setting that isn't a number is reported and skipped.
 
 ## [0.5.0] - 2026-11-19
 
