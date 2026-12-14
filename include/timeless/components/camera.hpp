@@ -37,6 +37,10 @@ private:
   bool orbit_active = true;
 public:
   bool perspective;
+  // A perspective camera's near plane. Depth precision far off goes with it
+  // (about distance^2 / near / 2^24), so a camera that never comes close can
+  // raise it to keep distant, nearly level surfaces from z-fighting.
+  float near_plane = 1.0f;
   std::optional<glm::vec3> focus_point;
 
   Camera(glm::vec3 p, bool perspective = false,

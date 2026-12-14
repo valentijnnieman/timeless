@@ -8,6 +8,7 @@
 #include <sstream>
 
 #include <json.hpp>
+#include <tokkel/scales.hpp>
 
 Score parse_score(const std::string &text, const std::string &name) {
   Score score;
@@ -41,7 +42,24 @@ Score parse_score(const std::string &text, const std::string &name) {
         for (const auto &[parameter, value] : settings.items()) {
           std::string key = parameter;
           key[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(key[0])));
-          score.instruments[instrument_name][key] = value.get<float>();
+          if (value.is_number() || value.is_boolean()) {
+            score.instruments[instrument_name][key] = value.get<float>();
+            continue;
+          }
+          // Tokkel's settings by name (tokkel/scales.hpp): "tokkel_mode":
+          // "key_fifths", "tokkel_root": "D", "tokkel_scale": "minor".
+          const std::string text = value.is_string() ? value.get<std::string>() : std::string();
+          const int named = !value.is_string()     ? -1
+                            : key == "Tokkel_mode"  ? tokkel::tokkel_mode_index(text)
+                            : key == "Tokkel_root"  ? tokkel::pitch_class(text)
+                            : key == "Tokkel_scale" ? tokkel::scale_index(text)
+                                                    : -1;
+          if (named < 0) {
+            std::cerr << "[TIMELESS] music " << name << ": " << instrument_name << "'s \""
+                      << parameter << "\" can't be " << value.dump() << std::endl;
+            continue;
+          }
+          score.instruments[instrument_name][key] = static_cast<float>(named);
         }
       }
     }
