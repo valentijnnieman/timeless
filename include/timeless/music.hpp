@@ -72,6 +72,13 @@ struct Score {
 //     [{"note": "D3"}, {"note": "A4", "instrument": "StringSynth", "at": 0.5}],
 //     [{"note": "C2", "instrument": "DrumSynth"}]]}
 //
+// Values are numbers, except three that may be names, for the extra notes a
+// synth's "tokkel": true adds (tokkel/scales.hpp): "tokkel_mode" ("fifths",
+// the default: a fifth up, an octave and a fifth, ...; "key_fifths": those,
+// kept to the key; "random": random notes of the key), and the key:
+// "tokkel_root" (a note name, "D" or "Bb") and "tokkel_scale" (one of
+// named_scales, "minor").
+//
 // "parts" holds the optional "moderato", "allegro" and "presto" (ScorePart),
 // each a score of its own: its own "score" (beats in the same form, at the
 // part's own tempo), optionally its own "instrument", and when it plays:

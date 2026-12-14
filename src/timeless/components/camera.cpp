@@ -47,7 +47,7 @@ glm::mat4 Camera::get_view_matrix() {
 glm::mat4 Camera::get_projection_matrix(int x, int y, float zoom) {
   if (perspective) {
     projection = glm::perspective(glm::radians(40.0f), float(x) / float(y),
-                                  1.0f, 10000.0f);
+                                  near_plane, 10000.0f);
     projection *= glm::scale(glm::mat4(1.0f), glm::vec3(-1, 1, 1));
     // Flip Y axis to match ortho orientation
     // projection[1][1] *= -1;
