@@ -1,3 +1,4 @@
+#include <cmath>
 #include "timeless/components/camera.hpp"
 
 glm::vec3 Camera::get_position() {
@@ -97,8 +98,16 @@ Frustum Camera::get_frustum(int x, int y, float zoom) {
 void Camera::focus_on_position(const glm::vec3 &pos) {
   glm::vec3 forward = this->get_forward();
 
-  // Project the vector from camera to tile onto the forward vector
+  // Any point on the line through pos along forward centres pos in the view.
+  // Take the one at the camera's height, as panning and turning keep it: an
+  // orthographic view looks the same from anywhere on that line, but keeping
+  // the depth instead (the old way, projecting the camera onto the line)
+  // drifts the camera along its view with each far-off focus, until the
+  // ground falls past the +-10000 near/far planes and the bottom of the
+  // screen goes black.
   float forward_offset = glm::dot(this->get_position() - pos, forward);
+  if (std::abs(forward.z) > 1e-3f)
+    forward_offset = (this->get_position().z - pos.z) / forward.z;
 
   // Set new camera position so tile is centered in view
   glm::vec3 new_camera_position = pos + forward * forward_offset;
